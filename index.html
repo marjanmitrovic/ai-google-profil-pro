@@ -6,180 +6,82 @@
   <title>AI Google Profil Pro | Google Business Profile Booster</title>
   <meta name="description" content="Profesionalna AI priprema i optimizacija Google Business profila za lokalne firme na srpskom, češkom i engleskom jeziku." />
   <style>
-    :root {
-      --bg: #070b14;
-      --bg2: #101827;
-      --card: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --muted: #b7c0d1;
-      --accent: #38bdf8;
-      --accent2: #22c55e;
-      --danger: #fb923c;
-      --border: rgba(255, 255, 255, 0.16);
-      --radius: 24px;
+    :root{
+      color-scheme:light;--bg:#faf8f3;--paper:#fffdf9;--ink:#172e29;--muted:#4e6259;
+      --line:#d5ded3;--forest:#183f35;--lime:#def29d;--pin:#b84529;--radius:18px;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.24), transparent 32%),
-        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.18), transparent 30%),
-        linear-gradient(135deg, var(--bg), var(--bg2));
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(7, 11, 20, 0.72);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -0.03em; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: grid; place-items: center; color: #04111f; font-weight: 950;
-    }
-
-    .language-switcher {
-      display: flex; gap: 8px; padding: 6px; border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06); border-radius: 999px;
-    }
-    .language-switcher button {
-      border: 0; border-radius: 999px; padding: 9px 14px; background: transparent;
-      color: var(--muted); cursor: pointer; font-weight: 800;
-    }
-    .language-switcher button.active { background: var(--text); color: #07111f; }
-
-    .hero {
-      padding: 84px 0 44px;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex; padding: 9px 13px; border: 1px solid var(--border);
-      border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted);
-      font-size: 14px; font-weight: 750; margin-bottom: 18px;
-    }
-
-    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 0.95; margin: 0 0 22px; letter-spacing: -0.07em; }
-    .gradient {
-      background: linear-gradient(90deg, #f8fafc, #7dd3fc, #86efac);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .lead { font-size: clamp(18px, 2.4vw, 23px); color: var(--muted); line-height: 1.55; max-width: 720px; margin: 0 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
-      padding: 0 22px; border-radius: 999px; font-weight: 900; border: 1px solid var(--border); cursor: pointer;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #04111f; border: 0; }
-    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); }
-    .trust { color: var(--muted); font-size: 14px; }
-
-    .hero-card, .card {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.08);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 16px 42px rgba(0,0,0,0.18);
-    }
-
-    .profile-preview { border-radius: 20px; background: rgba(2,6,23,0.72); border: 1px solid var(--border); padding: 18px; }
-    .map-box {
-      height: 158px; border-radius: 18px;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
-        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-        radial-gradient(circle at 62% 42%, rgba(34,197,94,0.35), transparent 24%),
-        #102033;
-      background-size: 28px 28px, 28px 28px, auto, auto;
-      display: grid; place-items: center; margin-bottom: 16px;
-    }
-    .pin {
-      width: 58px; height: 58px; border-radius: 50% 50% 50% 0;
-      background: linear-gradient(135deg, var(--danger), #ef4444);
-      transform: rotate(-45deg); display: grid; place-items: center;
-    }
-    .pin span { transform: rotate(45deg); font-weight: 950; }
-    .preview-title { display: flex; justify-content: space-between; gap: 10px; align-items: start; margin-bottom: 12px; }
-    .stars { color: #facc15; letter-spacing: 1px; }
-    .small { color: var(--muted); font-size: 14px; line-height: 1.5; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip {
-      font-size: 12px; color: #dbeafe; padding: 7px 9px; border-radius: 999px;
-      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.24);
-    }
-
-    section { padding: 48px 0; }
-    .section-head { max-width: 780px; margin-bottom: 24px; }
-    h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -0.05em; }
-    .section-head p, .card p, .card li { color: var(--muted); line-height: 1.55; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .icon {
-      width: 44px; height: 44px; border-radius: 14px; background: rgba(56,189,248,0.14);
-      border: 1px solid rgba(56,189,248,0.28); display: grid; place-items: center; margin-bottom: 16px; font-size: 22px;
-    }
-    .card h3 { margin: 0 0 9px; font-size: 20px; letter-spacing: -0.02em; }
-    .card ul { padding-left: 18px; margin: 12px 0 0; }
-    .price { font-size: 40px; font-weight: 950; letter-spacing: -0.04em; margin: 10px 0; }
-    .popular { border-color: rgba(34,197,94,0.55); background: linear-gradient(180deg, rgba(34,197,94,0.15), rgba(255,255,255,0.07)); transform: translateY(-8px); }
-
-    .form-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; align-items: start; }
-    form { display: grid; gap: 12px; }
-    input, textarea, select {
-      width: 100%; border: 1px solid var(--border); background: rgba(255,255,255,0.08);
-      color: var(--text); border-radius: 16px; padding: 14px 15px; font: inherit; outline: none;
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    option { color: #07111f; }
-    .status { min-height: 24px; color: #86efac; font-weight: 700; }
-
-    .qr-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .qr-card img { width: 140px; height: 140px; border-radius: 16px; background: white; padding: 8px; }
-    .thank-you {
-      display: none;
-      margin-top: 16px;
-      border: 1px solid rgba(34,197,94,0.5);
-      background: rgba(34,197,94,0.12);
-      border-radius: 20px;
-      padding: 18px;
-    }
-    .thank-you.active { display: block; }
-    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
-
-    .footer { padding: 34px 0 52px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; }
-
-    @media (max-width: 900px) {
-      .hero, .form-wrap, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .hero { padding-top: 52px; }
-      .popular { transform: none; }
-      .nav { align-items: flex-start; }
-    }
-    @media (max-width: 520px) {
-      .page { width: min(100% - 22px, 1180px); }
-      .nav { flex-direction: column; }
-      .language-switcher { width: 100%; justify-content: space-between; }
-      .language-switcher button { flex: 1; }
-      .actions .btn { width: 100%; }
-      .hero-card, .card { padding: 17px; }
-      h1 { font-size: 42px; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    :focus-visible{outline:3px solid #a93c20;outline-offset:3px}
+    .page{width:min(1120px,100% - 64px);margin-inline:auto}
+    header{position:sticky;top:0;z-index:20;background:#faf8f3;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:780;letter-spacing:-.025em;line-height:1.2}
+    .logo{width:37px;height:37px;flex:none;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-weight:850;font-size:13px;border-radius:50% 50% 50% 12px}
+    .language-switcher{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:8px;flex:none}
+    .language-switcher button{border:0;border-radius:5px;padding:6px 9px;background:transparent;color:var(--muted);font-size:12px;font-weight:750;cursor:pointer;min-height:33px}
+    .language-switcher button.active{background:var(--forest);color:white}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,76px);align-items:center;padding:clamp(45px,7vw,100px) 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;color:var(--forest);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:17px}
+    .badge:before{content:"";width:8px;height:8px;background:var(--pin);border-radius:50%;flex:none}
+    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.05em;line-height:1.02}
+    h1{font-size:clamp(46px,6.1vw,83px);margin:0 0 22px;text-wrap:balance}
+    .gradient{display:block;color:#a33b23}
+    h2{font-size:clamp(32px,4.7vw,57px);margin:0 0 12px;text-wrap:balance}
+    .lead{max-width:57ch;margin:0 0 25px;color:var(--muted);font-size:clamp(16px,1.8vw,20px)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 16px;border:1px solid var(--forest);border-radius:8px;cursor:pointer;font-size:14px;font-weight:780;text-align:center;line-height:1.25}
+    .btn-primary{background:var(--forest);color:white}
+    .btn-primary:hover{background:#28594b}
+    .btn-secondary{background:transparent;color:var(--forest)}
+    .btn-secondary:hover{background:#e8eee1}
+    .trust,.small{font-size:14px;color:var(--muted)}
+    .hero-card{padding:10px;border:1px solid var(--line);border-radius:24px;background:#e8eee2;box-shadow:0 16px 35px #16392b14;min-width:0}
+    .profile-preview{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+    .map-box{height:clamp(155px,19vw,252px);border-radius:11px;display:grid;place-items:center;margin-bottom:17px;background:#e5eddb center / cover no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 250'%3E%3Cpath fill='%23c9dfac' d='M0 0h150l25 56-46 34L0 77zm327 0h153v88l-61 19-30-52zm-60 167 119-47 94 32v98H340zM0 172l86-38 62 25-32 91H0z'/%3E%3Cpath fill='none' stroke='%23a5c9c4' stroke-width='21' d='M-12 193C74 153 85 180 134 153S195 104 254 109 327 84 347 42L365-8'/%3E%3Cpath fill='none' stroke='%23fffdf9' stroke-width='6' d='m-14 99 97 5 63 12 96-36 81 30 157-10M88-15l-6 64 28 81 43 20 57 113m10-275-24 63 33 60 17 86 41 59M414-7l-21 62 28 55-31 60 26 86m-311-35 47-34 103 12 140-47 112 26M-8 39l120 23 38-25 46 14 114-4 95 5 94-30M-10 237l51-36 73 4M280-7l13 51 24 65-42 32-29 56'/%3E%3C/svg%3E")}
+    .pin{width:43px;height:43px;display:grid;place-items:center;transform:rotate(-45deg);border:2px solid white;border-radius:50% 50% 50% 7px;background:var(--pin);box-shadow:0 5px 16px #62271950}
+    .pin span{font-size:0;width:13px;height:13px;border:3px solid white;border-radius:50%}
+    .preview-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+    .preview-title strong{display:block;line-height:1.2;font-size:18px}
+    .stars{display:none}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .chip{font-size:12px;font-weight:690;padding:4px 8px;border-radius:5px;background:#ebf1e4;color:#244739}
+    section{padding:clamp(34px,6vw,68px) 0;scroll-margin-top:82px}
+    main>section+section{border-top:1px solid var(--line)}
+    .section-head{max-width:72ch;margin-bottom:24px}
+    .section-head p,.card p,.card li{color:var(--muted);margin-top:0}
+    .grid-3,.grid-2{display:grid;gap:14px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{min-width:0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+    .card h3{margin:0 0 9px;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+    .card ul{padding-left:19px;margin:12px 0 0}
+    .card li+li{margin-top:4px}
+    .card li::marker{color:#4d7651}
+    .icon{display:grid;place-items:center;width:39px;height:39px;margin-bottom:14px;border-radius:10px;background:#eaf1dd;font-size:19px}
+    .price{font-size:clamp(27px,4vw,48px);font-weight:780;line-height:1.2;letter-spacing:-.05em;margin:10px 0 12px}
+    .popular{background:var(--forest);color:white;border-color:var(--forest)}
+    .popular .price{color:var(--lime)}
+    .popular p,.popular li{color:#e6efe6}
+    .popular li::marker{color:var(--lime)}
+    .form-wrap{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:24px;align-items:start}
+    form{display:grid;gap:11px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-width:0}
+    input,textarea,select{width:100%;border:1px solid #aab9ae;background:white;color:var(--ink);border-radius:8px;padding:12px 13px;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .status{color:#245e3e;font-weight:700}
+    .status:empty{display:none}
+    .qr-card{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .qr-card img{width:124px;height:124px;border-radius:10px;background:white;padding:8px}
+    .thank-you{display:none;margin-top:14px;border:1px solid #a0bf87;background:#eef5e5;border-radius:12px;padding:15px}
+    .thank-you.active{display:block}
+    .footer{padding:27px 0 32px;border-top:1px solid var(--line);background:#e8eee2}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+    .small a,.footer-links a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    @media(max-width:820px){.hero,.form-wrap{grid-template-columns:1fr}.hero{gap:26px}.hero-card{max-width:590px}.grid-3{gap:10px}.card{padding:15px}}
+    @media(max-width:600px){.page{width:min(100% - 30px,1120px)}.nav{min-height:60px}.logo{width:31px;height:31px}.brand{gap:7px;font-size:14px}.language-switcher button{padding-inline:7px}.hero{padding-top:33px}.grid-2,.grid-3{grid-template-columns:1fr}.actions .btn{flex:1 1 155px}.form-wrap{gap:14px}section{scroll-margin-top:67px}h1{font-size:clamp(40px,10.7vw,56px)}}
+    @media(max-width:340px){.page{width:calc(100% - 22px)}.language-switcher button{padding-inline:5px}}
   </style>
 
   <!-- GOOGLE ANALYTICS PLACEHOLDER
@@ -236,10 +138,10 @@
       </div>
       <div class="hero-card">
         <div class="profile-preview">
-          <div class="map-box"><div class="pin"><span>#1</span></div></div>
+          <div class="map-box" aria-hidden="true"><div class="pin"><span></span></div></div>
           <div class="preview-title">
             <div><strong data-i18n="previewName">Vaša firma na Google Maps</strong><div class="small" data-i18n="previewCategory">Lokalna usluga · profesionalni profil</div></div>
-            <div class="stars">★★★★★</div>
+            
           </div>
           <div class="small" data-i18n="previewText">Jasan opis, tačne usluge, korisne objave i odgovori koji grade poverenje kod kupaca.</div>
           <div class="chips">
